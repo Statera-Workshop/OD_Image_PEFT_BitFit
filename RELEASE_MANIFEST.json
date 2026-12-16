@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "peft_bitfit_adapter.pth",
+      "run": "peft_bitfit",
+      "sha256": "cf1b08f7947e244c73c6a0d404cbf0ce7f8e935090a3b415fe4938153e875e84",
+      "bytes": 35821
+    }
+  ]
+}
