@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| PEFT | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.460 mean over 3 seeds (range 0.455 - 0.465) |
+| PEFT | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.474 mean over 4 seeds (range 0.455 - 0.514) |
 
 ## Method
 
@@ -23,6 +23,7 @@ Paper: Ben Zaken, Ravfogel & Goldberg, BitFit, ACL 2022 (arXiv:2106.10199)
 | peft_bitfit | 777 | pass | mAP50_FL36C | 0.465 | 6.836 -> 1.275 | 0.21 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=72.900, peak_vram_gb=0.600 |
 | peft_bitfit_s778 | 778 | pass | mAP50_FL36C | 0.461 | 6.503 -> 1.338 | 0.20 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=70.800, peak_vram_gb=0.600 |
 | peft_bitfit_s779 | 779 | pass | mAP50_FL36C | 0.455 | 6.749 -> 1.247 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=75.800, peak_vram_gb=0.600 |
+| peft_bitfit_s780 | 780 | pass | mAP50_FL36C | 0.514 | 5.377 -> 1.248 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=76.200, peak_vram_gb=0.600 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
