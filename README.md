@@ -2,13 +2,13 @@
 
 **Phase 2 item `PEFT` - S-verification (works + converges on simple data) on FashionLetters36**
 
-Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled FL36 data; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
+Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Working Group. This repository is at the **S level**: one setting, no tuning, seed 777 (other seeds where listed). It shows that the method runs and converges on the controlled data named above; it is not a benchmark, and differences smaller than the seed spread below are not evidence. The detailed verification (D) is added later.
 
 ## Status
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| PEFT | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.474 mean over 4 seeds (range 0.455 - 0.514) |
+| PEFT | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.480 mean over 6 seeds (range 0.455 - 0.519) |
 
 ## Method
 
@@ -24,6 +24,8 @@ Paper: Ben Zaken, Ravfogel & Goldberg, BitFit, ACL 2022 (arXiv:2106.10199)
 | peft_bitfit_s778 | 778 | pass | mAP50_FL36C | 0.461 | 6.503 -> 1.338 | 0.20 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=70.800, peak_vram_gb=0.600 |
 | peft_bitfit_s779 | 779 | pass | mAP50_FL36C | 0.455 | 6.749 -> 1.247 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=75.800, peak_vram_gb=0.600 |
 | peft_bitfit_s780 | 780 | pass | mAP50_FL36C | 0.514 | 5.377 -> 1.248 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=76.200, peak_vram_gb=0.600 |
+| peft_bitfit_s781 | 781 | pass | mAP50_FL36C | 0.519 | 6.662 -> 1.232 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=74.500, peak_vram_gb=0.600 |
+| peft_bitfit_s782 | 782 | pass | mAP50_FL36C | 0.468 | 6.807 -> 1.304 | 0.21 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=74.400, peak_vram_gb=0.600 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -47,5 +49,5 @@ Environment of the results: RTX 4070 Laptop 8 GB, Ubuntu, PyTorch 2.5.1 + CUDA 1
 ## Limitations
 
 - S level: one seed per row, no hyper-parameter search, short schedules (CenterNet 30 epochs; official 140).
-- FL36 is synthetic and controlled; nothing here is a robot, Jetson or driving-stack result.
+- The data are small and controlled; nothing here is a robot, Jetson or driving-stack result.
 - Laptop GPU numbers (time, memory) are for reference only.
