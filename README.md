@@ -29,6 +29,16 @@ Paper: Ben Zaken, Ravfogel & Goldberg, BitFit, ACL 2022 (arXiv:2106.10199)
 | peft_bitfit_s783 | 783 | fail(below_min) | mAP50_FL36C | 0.000 | 6.672 -> 5.509 | 0.21 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=74.200, peak_vram_gb=0.600 |
 | peft_bitfit_s784 | 784 | pass | mAP50_FL36C | 0.480 | 6.784 -> 1.320 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=75.200, peak_vram_gb=0.600 |
 
+## Known failures - challengers welcome
+
+These runs of this repository did not pass the S rule. They are kept as they are: no tuning was done after the failure. The mean in the Status table uses the passing runs only, so read it together with this table. The verdict, the reason and the full logs (`results/<run>/result.json`, `loss.jsonl`) are published so that the failure can be checked.
+
+| run | seed | S verdict | reason / value |
+|---|---|---|---|
+| peft_bitfit_s783 | 783 | fail(below_min) | 2.5910655912708036e-07 < 0.01 |
+
+**Looking for challengers.** If you can make this method converge or pass on the same data and budget - a fix, a better setting, a bug report in `code/` - please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files. The S rule above is the bar; a run that meets it will be added to this table with credit.
+
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
 ## Weights (Release v1.0)
