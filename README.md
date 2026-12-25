@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| PEFT | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.480 mean over 7 seeds (range 0.455 - 0.519) |
+| PEFT | M01 perception.detection | supervised (adaptation) | adapted | pass | 0.483 mean over 8 seeds (range 0.455 - 0.519) |
 
 ## Method
 
@@ -28,6 +28,8 @@ Paper: Ben Zaken, Ravfogel & Goldberg, BitFit, ACL 2022 (arXiv:2106.10199)
 | peft_bitfit_s782 | 782 | pass | mAP50_FL36C | 0.468 | 6.807 -> 1.304 | 0.21 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=74.400, peak_vram_gb=0.600 |
 | peft_bitfit_s783 | 783 | fail(below_min) | mAP50_FL36C | 0.000 | 6.672 -> 5.509 | 0.21 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=74.200, peak_vram_gb=0.600 |
 | peft_bitfit_s784 | 784 | pass | mAP50_FL36C | 0.480 | 6.784 -> 1.320 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=75.200, peak_vram_gb=0.600 |
+| peft_bitfit_s785 | 785 | fail(below_min) | mAP50_FL36C | 0.000 | 6.549 -> 5.436 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=75.300, peak_vram_gb=0.600 |
+| peft_bitfit_s786 | 786 | pass | mAP50_FL36C | 0.499 | 7.193 -> 1.382 | 0.22 | map50_fl36c_zero_shot=0.000, trainable_pct=0.044, sec_per_epoch=75.100, peak_vram_gb=0.600 |
 
 ## Known failures - challengers welcome
 
@@ -36,6 +38,7 @@ These runs of this repository did not pass the S rule. They are kept as they are
 | run | seed | S verdict | reason / value |
 |---|---|---|---|
 | peft_bitfit_s783 | 783 | fail(below_min) | 2.5910655912708036e-07 < 0.01 |
+| peft_bitfit_s785 | 785 | fail(below_min) | 1.0355331485058142e-05 < 0.01 |
 
 **Looking for challengers.** If you can make this method converge or pass on the same data and budget - a fix, a better setting, a bug report in `code/` - please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files. The S rule above is the bar; a run that meets it will be added to this table with credit.
 
